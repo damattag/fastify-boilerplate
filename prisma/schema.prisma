@@ -1,0 +1,52 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/database/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id String @id @default(uuid())
+
+  name      String
+  email     String  @unique
+  document  String? @unique @db.VarChar(25)
+  password  String  @db.VarChar(128)
+  avatarUrl String? @map("avatar_url")
+
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime? @updatedAt @map("updated_at")
+  deletedAt DateTime? @map("deleted_at")
+
+  tokens Token[]
+
+  @@map("users")
+}
+
+enum TokenType {
+  RESET_PASSWORD
+}
+
+model Token {
+  id String @id @default(uuid())
+
+  type      TokenType
+  expiresAt DateTime  @map("expires_at")
+  userId    String    @map("user_id")
+
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, type])
+  @@index([userId])
+  @@map("tokens")
+}
