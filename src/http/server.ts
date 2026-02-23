@@ -16,6 +16,7 @@ import { authMiddleware } from './middlewares/auth';
 import { errorHandler } from './middlewares/error-handler';
 import { refreshTokenMiddleware } from './middlewares/refresh-token';
 import routesV1 from './routes';
+import 'dotenv/config';
 
 const app = fastify().withTypeProvider<ZodTypeProvider>();
 
