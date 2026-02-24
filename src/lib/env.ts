@@ -1,4 +1,5 @@
 import { z } from 'zod';
+
 import 'dotenv/config';
 
 enum AppEnvironment {
@@ -7,12 +8,12 @@ enum AppEnvironment {
   TEST = 'test',
 }
 
-const envSchema = z.object({
+export const envSchema = z.object({
   SERVER_PORT: z.coerce.number().default(3333),
   NODE_ENV: z.enum(AppEnvironment).default(AppEnvironment.DEVELOPMENT),
 
   DATABASE_URL: z.string(),
-  
+
   ACCESS_TOKEN_SECRET: z.string(),
   REFRESH_TOKEN_SECRET: z.string(),
 

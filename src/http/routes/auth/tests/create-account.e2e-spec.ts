@@ -16,9 +16,10 @@ describe('Create Account (e2e)', () => {
       .send({
         name: 'John Doe',
         email: 'john.doe@example.com',
-        password: '123456',
+        password: 'Str0ngPassword123!',
         document: '45258173801',
       });
+
 
     expect(response.statusCode).toBe(201);
   });
