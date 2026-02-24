@@ -4,6 +4,7 @@ import 'dotenv/config';
 enum AppEnvironment {
   DEVELOPMENT = 'development',
   PRODUCTION = 'production',
+  TEST = 'test',
 }
 
 const envSchema = z.object({
