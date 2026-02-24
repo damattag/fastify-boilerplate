@@ -1,8 +1,8 @@
-import type { createAccountBodySchema } from '@/http/dtos';
 import { hash } from 'bcryptjs';
 import type { z } from 'zod';
 import type { UserRepository } from '@/database/repositories';
 import { BadRequestException, ConflictException } from '@/exceptions';
+import type { createAccountBodySchema } from '@/http/dtos';
 import { validateCpf } from '@/utils';
 
 type CreateAccountRequest = z.infer<typeof createAccountBodySchema>;

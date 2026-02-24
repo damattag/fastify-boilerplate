@@ -1,3 +1,4 @@
+import { db } from '@/database/prisma';
 import { env } from '@/lib/env';
 import { app } from './app';
 
@@ -11,6 +12,13 @@ app.listen(
       console.error(err);
       process.exit(1);
     }
+    db.$connect()
+      .then(() => console.log('📦 Database connected!'))
+      .catch((err) => {
+        console.error(err);
+        console.error('❌ Database connection failed!');
+        process.exit(1);
+      });
     console.log(`🚀 Server running on http://localhost:${env.SERVER_PORT}`);
   },
 );
