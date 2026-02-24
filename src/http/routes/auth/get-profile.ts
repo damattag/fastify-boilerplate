@@ -1,6 +1,6 @@
-import { getProfileResponseSchema } from '@/http/dtos';
 import type { FastifyInstance } from 'fastify';
 import type { ZodTypeProvider } from 'fastify-type-provider-zod';
+import { getProfileResponseSchema } from '@/http/dtos';
 import { getProfileUseCaseBuilder } from '@/usecases/@builder/auth';
 
 export async function getProfileRoute(app: FastifyInstance) {

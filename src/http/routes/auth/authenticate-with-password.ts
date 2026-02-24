@@ -1,9 +1,9 @@
+import type { FastifyInstance } from 'fastify';
+import type { ZodTypeProvider } from 'fastify-type-provider-zod';
 import {
   authenticateWithPasswordBodySchema,
   authenticateWithPasswordResponseSchema,
 } from '@/http/dtos';
-import type { FastifyInstance } from 'fastify';
-import type { ZodTypeProvider } from 'fastify-type-provider-zod';
 import { authenticateWithPasswordUseCaseBuilder } from '@/usecases/@builder/auth';
 
 export async function authenticateWithPasswordRoute(app: FastifyInstance) {
