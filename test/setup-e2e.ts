@@ -1,44 +1,46 @@
 import { execSync } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
-import 'dotenv/config';
+import { PrismaPg } from '@prisma/adapter-pg';
+import { config } from 'dotenv';
+import { PrismaClient } from '@/database/generated/prisma/client';
+import { envSchema } from '@/lib/env';
+
+config({
+  path: '.env',
+  override: true,
+});
+
+const env = envSchema.parse(process.env);
 
 function generateUniqueDatabaseURL(schemaId: string) {
-  if (!process.env.DATABASE_URL) {
+  if (!env.DATABASE_URL) {
     throw new Error('DATABASE_URL is not set');
   }
 
-  process.env.DATABASE_URL = process.env.DATABASE_URL.replace(
-    'db',
-    'localhost',
-  );
+  env.DATABASE_URL = env.DATABASE_URL.replace('db', 'localhost');
 
-  const url = new URL(process.env.DATABASE_URL);
+  const url = new URL(env.DATABASE_URL);
+
   url.searchParams.set('schema', schemaId);
+
   return url.toString();
 }
 
-export default async function setup() {
-  const schemaId = randomUUID();
-  const databaseURL = generateUniqueDatabaseURL(schemaId);
-  process.env.DATABASE_URL = databaseURL;
+const schemaId = randomUUID();
+const databaseURL = generateUniqueDatabaseURL(schemaId);
 
-  execSync('npx prisma migrate deploy', { stdio: 'inherit' });
+process.env.DATABASE_URL = databaseURL;
 
-  return async () => {
-    const { PrismaPg } = await import('@prisma/adapter-pg');
-    const { PrismaClient } = await import('@/database/generated/prisma/client');
+const adapter = new PrismaPg({
+  connectionString: databaseURL,
+});
+const prisma = new PrismaClient({ adapter });
 
-    const adapter = new PrismaPg({
-      connectionString: process.env.DATABASE_URL!,
-    });
-    const prisma = new PrismaClient({ adapter });
+beforeAll(async () => {
+  execSync('npx prisma migrate deploy');
+});
 
-    try {
-      await prisma.$executeRawUnsafe(
-        `DROP SCHEMA IF EXISTS "${schemaId}" CASCADE`,
-      );
-    } finally {
-      await prisma.$disconnect();
-    }
-  };
-}
+afterAll(async () => {
+  await prisma.$executeRawUnsafe(`DROP SCHEMA IF EXISTS "${schemaId}" CASCADE`);
+  await prisma.$disconnect();
+});

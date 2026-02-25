@@ -6,7 +6,7 @@ export default defineConfig({
     include: ['**/*.e2e-spec.ts'],
     globals: true,
     root: './',
-    globalSetup: ['./test/setup-e2e.ts'],
+    setupFiles: ['./test/setup-e2e.ts'],
   },
   resolve: {
     alias: {
