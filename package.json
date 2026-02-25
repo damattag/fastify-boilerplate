@@ -13,7 +13,7 @@
     "test": "vitest run",
     "test:watch": "vitest run --watch",
     "test:coverage": "vitest run --coverage",
-    "test:e2e": "cross-env DATABASE_URL=postgresql://docker:docker@localhost:5432/fastify_boilerplate?schema=public vitest run --config ./vitest.config.e2e.ts",
+    "test:e2e": "cross-env DATABASE_URL=postgresql://docker:docker@localhost:5432/fastify_boilerplate?schema=public pnpm vitest run --config ./vitest.config.e2e.ts",
     "types:check": "tsc --noEmit",
     "db:pull": "cross-env DATABASE_URL=postgresql://docker:docker@localhost:5432/fastify_boilerplate prisma db pull",
     "db:generate": "cross-env DATABASE_URL=postgresql://docker:docker@localhost:5432/fastify_boilerplate prisma generate",
@@ -21,11 +21,7 @@
     "db:migrate:deploy": "cross-env DATABASE_URL=postgresql://docker:docker@localhost:5432/fastify_boilerplate prisma migrate deploy",
     "db:studio": "cross-env DATABASE_URL=postgresql://docker:docker@localhost:5432/fastify_boilerplate prisma studio"
   },
-  "keywords": [
-    "fastify",
-    "typescript",
-    "boilerplate"
-  ],
+  "keywords": ["fastify", "typescript", "boilerplate"],
   "license": "MIT",
   "dependencies": {
     "@fastify/cookie": "11.0.2",

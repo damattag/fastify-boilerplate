@@ -7,7 +7,7 @@ import { envSchema } from '@/lib/env';
 
 config({
   path: '.env',
-  override: true,
+  override: false,
 });
 
 const env = envSchema.parse(process.env);
@@ -16,8 +16,6 @@ function generateUniqueDatabaseURL(schemaId: string) {
   if (!env.DATABASE_URL) {
     throw new Error('DATABASE_URL is not set');
   }
-
-  env.DATABASE_URL = env.DATABASE_URL.replace('db', 'localhost');
 
   const url = new URL(env.DATABASE_URL);
 
