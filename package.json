@@ -40,7 +40,7 @@
     "fastify-type-provider-zod": "6.1.0",
     "jsonwebtoken": "9.0.3",
     "nodemailer": "8.0.1",
-    "pg": "8.18.0",
+    "pg": "8.19.0",
     "swagger-themes": "1.4.3",
     "zod": "4.3.6"
   },
